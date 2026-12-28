@@ -1,18 +1,15 @@
 import type { NextConfig } from "next";
 
+const repoName = "fresh-market";
+const isProd = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  basePath: isProd ? `/${repoName}` : "",
+  assetPrefix: isProd ? `/${repoName}/` : "",
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+    unoptimized: true,
   },
 };
 
